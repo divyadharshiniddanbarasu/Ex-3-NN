@@ -36,11 +36,60 @@ Step 3: Repeat the  iteration  until the losses become constant and  minimum<BR>
 Step 4 : Test for the XOR patterns.
 
 <H3>Program:</H3>
-Insert your code here
+```
+import numpy as np
+import matplotlib.pyplot as plt
+x=np.array([[0,0],[0,1],[1,0],[1,1]])
+y=np.array([[0],[1],[1],[0]])
+
+input_size=2
+hidden_layer=3
+output_size=1
+
+w1=np.random.randn(input_size,hidden_layer)
+b1=np.zeros((1,hidden_layer))
+w2=np.random.randn(hidden_layer,output_size)
+b2=np.zeros((1,output_size))
+
+def sigmoid_function(x):
+  return 1/(1+np.exp(-x))
+
+def sigmoid_derivative(x):
+  return x*(1-x)
+losses=[]
+
+for epochs in range(10000):
+  hidden_input=np.dot(x,w1)+b1
+  hidden_output=sigmoid_function(hidden_input)
+  output_layer_input=np.dot(hidden_output,w2)+b2
+  output=sigmoid_function(output_layer_input)
+
+  error=y-output
+  loss=np.mean(error**2)
+  losses.append(loss)
+
+  d_out=error*sigmoid_derivative(output)
+  d_hidden=np.dot(d_out, w2.T)*sigmoid_derivative(hidden_output)
+
+  w2 += np.dot(hidden_output.T, d_out) * 0.1
+  b2 += np.sum(d_out, axis=0, keepdims=True) * 0.1
+
+  w1 += np.dot(x.T, d_hidden) * 0.1
+  b1 += np.sum(d_hidden, axis=0, keepdims=True) * 0.1
+
+for v,out in zip(x,output):
+  print(f"Input: {v}, Output: {np.round(out)}")
+plt.plot(losses)
+plt.title("Loss Curve")
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.grid(True)
+plt.show()
+```
 
 <H3>Output:</H3>
+<img width="780" height="727" alt="image" src="https://github.com/user-attachments/assets/91b36520-2981-4310-9940-2a8932a643d3" />
 
-Show your results here
 
 <H3> Result:</H3>
 Thus, XOR classification problem can be solved using MLP in Python 
